@@ -67,10 +67,19 @@ export const siteConfig = {
   // Orari ufficiali — attivare solo dopo verifica diretta con il titolare.
   openingHours: null as OpeningHour[] | null,
 
-  // Pagine legali — lasciare null finché non esistono gli URL ufficiali.
+  // Pagine legali e dati societari (Art. 35 DPR 633/72, Art. 2250 c.c., Reg. UE 2016/679).
+  // NOTA: verificare ragione sociale, P.IVA ed eventuale email/PEC con il titolare prima del go-live.
   legal: {
-    privacyPolicyUrl: null as string | null,
-    cookiePolicyUrl: null as string | null,
+    ragioneSociale: "Il Localino S.n.c. di Marinella Biavati e C.",
+    partitaIva: "02131370385",
+    codiceFiscale: "02131370385",
+    sedeLegale: "Piazza Torquato Tasso 4, 44121 Ferrara (FE)",
+    rea: null as string | null,
+    email: null as string | null,
+    pec: null as string | null,
+    privacyPolicyUrl: "/privacy-policy",
+    cookiePolicyUrl: "/cookie-policy",
+    lastUpdated: "Dicembre 2026",
   },
 };
 

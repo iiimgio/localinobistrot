@@ -1,11 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { quietReveal, VIEWPORT_ONCE } from "@/lib/motion";
+import { useCookieConsent } from "./CookieConsentProvider";
 
 export function LocationSection() {
+  const { consent, savePreferences } = useCookieConsent();
+  const canLoadMap = Boolean(consent?.externalMaps);
+
   return (
     <section id="contatti" className="bg-cream py-24 sm:py-32 lg:py-36">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
@@ -103,13 +108,51 @@ export function LocationSection() {
 
           <div className="relative z-0 isolate lg:col-span-7">
             <div className="relative h-[360px] w-full overflow-hidden border border-sand bg-cream-dark sm:h-[440px] lg:h-full lg:min-h-[500px]">
-              <iframe
-                title="Mappa di Localino Bistrot — Piazza Torquato Tasso 4, Ferrara"
-                src={siteConfig.address.googleMapsEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0 grayscale-[20%] sepia-[10%]"
-              />
+              {canLoadMap ? (
+                <iframe
+                  title="Mappa di Localino Bistrot — Piazza Torquato Tasso 4, Ferrara"
+                  src={siteConfig.address.googleMapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-full w-full border-0 grayscale-[20%] sepia-[10%]"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center">
+                  <p className="font-serif text-2xl text-espresso sm:text-3xl">
+                    Piazza Torquato Tasso 4, Ferrara
+                  </p>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed font-light text-espresso-muted">
+                    Per proteggere la tua privacy, la mappa interattiva di
+                    Google Maps viene caricata solo previo consenso ai contenuti
+                    esterni. Maggiori dettagli nella{" "}
+                    <Link
+                      href="/cookie-policy"
+                      className="font-normal text-espresso underline decoration-sand underline-offset-4 hover:text-terracotta"
+                    >
+                      Cookie Policy
+                    </Link>
+                    .
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => savePreferences(true)}
+                      className="cursor-pointer bg-espresso px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-cream transition-colors hover:bg-terracotta"
+                    >
+                      Carica mappa di Google
+                    </button>
+                    <a
+                      href={siteConfig.address.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 border border-espresso/40 px-5 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-espresso transition-colors hover:border-espresso"
+                    >
+                      Apri esternamente
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

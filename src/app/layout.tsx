@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
+import { CookieConsentProvider } from "@/components/CookieConsentProvider";
+import { CookieBanner } from "@/components/CookieBanner";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -77,7 +79,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <CookieConsentProvider>
+          {children}
+          <CookieBanner />
+        </CookieConsentProvider>
       </body>
     </html>
   );
