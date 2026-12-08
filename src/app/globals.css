@@ -50,12 +50,6 @@
   }
 }
 
-/* Editorial subtle paper grain overlay */
-.editorial-grain {
-  background-image: radial-gradient(rgba(41, 35, 31, 0.03) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
 /* Native dialog lightbox styling */
 dialog.editorial-lightbox {
   max-width: 100vw;
